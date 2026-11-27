@@ -1,0 +1,8 @@
+[submodule "vendor/proto"]
+	path = vendor/proto
+	url = https://github.com/acme/proto.git
+	branch = main
+
+[submodule "vendor/legacy"]
+	path = vendor/legacy
+	url = http://git.internal/acme/legacy.git

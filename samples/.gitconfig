@@ -1,0 +1,19 @@
+[user]
+	name = Dev Ops
+	email = devops@example.com
+
+[core]
+	autocrlf = input
+	eol = lf
+
+[http]
+	sslVerify = false
+
+[credential]
+	helper = store
+
+[remote "origin"]
+	url = http://user:token123@git.internal/acme/platform.git
+
+[alias]
+	nuke = !rm -rf build && git push --force

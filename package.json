@@ -1,0 +1,329 @@
+{
+  "name": "zovo-editorconfig-git-viewer",
+  "displayName": "EditorConfig & Git Viewer",
+  "description": "Inspect .editorconfig, .gitattributes, .gitconfig and .gitmodules offline in VS Code: glob rule precedence matrix, EOL/indent consistency, Git LFS/merge attributes and credential hygiene audit.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/editorconfig-git-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/editorconfig-git-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/editorconfig-git-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "editorconfig",
+    "gitattributes",
+    "gitconfig",
+    "gitmodules",
+    "git-lfs",
+    "devops",
+    "config",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-edcfgview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-edcfgview.viewer",
+        "displayName": "EditorConfig & Git Viewer",
+        "selector": [
+          {
+            "filenamePattern": ".editorconfig"
+          },
+          {
+            "filenamePattern": "*.editorconfig"
+          },
+          {
+            "filenamePattern": ".gitattributes"
+          },
+          {
+            "filenamePattern": "*.gitattributes"
+          },
+          {
+            "filenamePattern": ".gitconfig"
+          },
+          {
+            "filenamePattern": "*.gitconfig"
+          },
+          {
+            "filenamePattern": ".gitmodules"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoEdcfgview.openWith",
+        "title": "Open in EditorConfig & Git Viewer",
+        "category": "EditorConfig & Git Viewer",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "zovoEdcfgview.openSample",
+        "title": "Open the Sample .editorconfig",
+        "category": "EditorConfig & Git Viewer"
+      },
+      {
+        "command": "zovoEdcfgview.openWalkthrough",
+        "title": "Get Started",
+        "category": "EditorConfig & Git Viewer"
+      },
+      {
+        "command": "zovoEdcfgview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "EditorConfig & Git Viewer"
+      },
+      {
+        "command": "zovoEdcfgview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "EditorConfig & Git Viewer"
+      },
+      {
+        "command": "zovoEdcfgview.auditRepoConfig",
+        "title": "Audit EditorConfig & Git hygiene (Pro, 1 free try)",
+        "category": "EditorConfig & Git Viewer"
+      },
+      {
+        "command": "zovoEdcfgview.diffRepoConfigs",
+        "title": "Compare two EditorConfig or Git configs (Pro, 1 free try)",
+        "category": "EditorConfig & Git Viewer"
+      },
+      {
+        "command": "zovoEdcfgview.exportRepoInventory",
+        "title": "Export EditorConfig & Git inventory (Pro, 1 free try)",
+        "category": "EditorConfig & Git Viewer"
+      },
+      {
+        "command": "zovoEdcfgview.zovoPro.auditRepoConfig",
+        "title": "Zovo Pro: Audit EditorConfig & Git hygiene"
+      },
+      {
+        "command": "zovoEdcfgview.zovoPro.diffRepoConfigs",
+        "title": "Zovo Pro: Compare two EditorConfig or Git configs"
+      },
+      {
+        "command": "zovoEdcfgview.zovoPro.exportRepoInventory",
+        "title": "Zovo Pro: Export EditorConfig & Git inventory"
+      },
+      {
+        "command": "zovoEdcfgview.zovoTitle.auditRepoConfig",
+        "title": "Zovo Pro: Audit EditorConfig & Git hygiene"
+      },
+      {
+        "command": "zovoEdcfgview.zovoTitle.diffRepoConfigs",
+        "title": "Zovo Pro: Compare two EditorConfig or Git configs"
+      },
+      {
+        "command": "zovoEdcfgview.zovoTitle.exportRepoInventory",
+        "title": "Zovo Pro: Export EditorConfig & Git inventory"
+      },
+      {
+        "command": "zovoEdcfgview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoEdcfgview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoEdcfgview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoEdcfgview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoEdcfgview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoEdcfgview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoEdcfgview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoEdcfgview.zovoTitle.auditRepoConfig",
+          "when": "activeCustomEditorId == 'zovo-edcfgview.viewer' && config.zovoEdcfgview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoEdcfgview.zovoTitle.diffRepoConfigs",
+          "when": "activeCustomEditorId == 'zovo-edcfgview.viewer' && config.zovoEdcfgview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoEdcfgview.zovoTitle.exportRepoInventory",
+          "when": "activeCustomEditorId == 'zovo-edcfgview.viewer' && config.zovoEdcfgview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoEdcfgview.openWith",
+          "when": "resourceFilename =~ /^(\\.?.*editorconfig|\\.?.*gitattributes|\\.?.*gitconfig|\\.gitmodules)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoEdcfgview.zovoPro.auditRepoConfig",
+          "when": "resourceFilename =~ /^(\\.?.*editorconfig|\\.?.*gitattributes|\\.?.*gitconfig|\\.gitmodules)$/i && !explorerResourceIsFolder && config.zovoEdcfgview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoEdcfgview.zovoPro.diffRepoConfigs",
+          "when": "resourceFilename =~ /^(\\.?.*editorconfig|\\.?.*gitattributes|\\.?.*gitconfig|\\.gitmodules)$/i && !explorerResourceIsFolder && config.zovoEdcfgview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoEdcfgview.zovoPro.exportRepoInventory",
+          "when": "resourceFilename =~ /^(\\.?.*editorconfig|\\.?.*gitattributes|\\.?.*gitconfig|\\.gitmodules)$/i && !explorerResourceIsFolder && config.zovoEdcfgview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoEdcfgview.auditRepoConfig",
+          "when": "config.zovoEdcfgview.showProTools"
+        },
+        {
+          "command": "zovoEdcfgview.diffRepoConfigs",
+          "when": "config.zovoEdcfgview.showProTools"
+        },
+        {
+          "command": "zovoEdcfgview.exportRepoInventory",
+          "when": "config.zovoEdcfgview.showProTools"
+        },
+        {
+          "command": "zovoEdcfgview.zovoPro.auditRepoConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoEdcfgview.zovoPro.diffRepoConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoEdcfgview.zovoPro.exportRepoInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoEdcfgview.zovoTitle.auditRepoConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoEdcfgview.zovoTitle.diffRepoConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoEdcfgview.zovoTitle.exportRepoInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "EditorConfig & Git Viewer",
+      "properties": {
+        "zovoEdcfgview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "EditorConfig and Git config files up to this size open in EditorConfig & Git Viewer."
+        },
+        "zovoEdcfgview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed glob rules, attributes, remotes, aliases and findings shown on one page."
+        },
+        "zovoEdcfgview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (hygiene audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoEdcfgview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 EditorConfig or Git config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoEdcfgview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.edcfgview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoEdcfgview.start",
+        "title": "Get started with EditorConfig & Git Viewer",
+        "description": "Inspect .editorconfig, .gitattributes, .gitconfig and .gitmodules offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open an EditorConfig or Git config file",
+            "description": "Click any .editorconfig, .gitattributes, .gitconfig or .gitmodules file in the Explorer, or run Open in EditorConfig & Git Viewer.\n[Open the sample .editorconfig](command:zovoEdcfgview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "An .editorconfig file open in the viewer showing the glob precedence matrix, EOL/indent rules and hygiene findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoEdcfgview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
