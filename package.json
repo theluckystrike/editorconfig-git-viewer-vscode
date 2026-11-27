@@ -56,19 +56,10 @@
             "filenamePattern": ".editorconfig"
           },
           {
-            "filenamePattern": "*.editorconfig"
-          },
-          {
             "filenamePattern": ".gitattributes"
           },
           {
-            "filenamePattern": "*.gitattributes"
-          },
-          {
             "filenamePattern": ".gitconfig"
-          },
-          {
-            "filenamePattern": "*.gitconfig"
           },
           {
             "filenamePattern": ".gitmodules"

@@ -10,8 +10,7 @@ Inspect `.editorconfig`, `.gitattributes`, `.gitconfig` and `.gitmodules` in VS 
 - `.gitattributes` and `*.gitattributes` (`text`, `eol`, `binary`, `filter=lfs`, `diff`, `merge`, `linguist-*`, `export-ignore`).
 - `.gitconfig` and `*.gitconfig` (`[user]`, `[core]`, `[remote]`, `[http]`, `[credential]`, `[alias]`, `[url]`, `[commit]`, `[includeIf]`).
 - `.gitmodules` (`[submodule "..."]` path, url, branch, shallow, update).
-- Any matching file via the Command Palette or Explorer context menu (Open in EditorConfig & Git Viewer).
-- Nothing to install, no `git` subprocess invoked, no cloud or network calls.
+- Any matching file via the Command Palette or Explorer context menu, with nothing to install and zero cloud or `git` calls.
 
 ## The free part
 
